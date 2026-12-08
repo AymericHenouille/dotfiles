@@ -12,6 +12,21 @@ return {
           .. vim.fn.stdpath("data")
           .. "/mason/packages/jdtls/lombok.jar",
       },
+      settings = {
+        java = {
+          import = {
+            gradle = {
+              enabled = true,
+              wrapper = {
+                enabled = true,
+              },
+            },
+          },
+          configuration = {
+            updateBuildConfiguration = "automatic",
+          },
+        },
+      },
     })
   },
 }
