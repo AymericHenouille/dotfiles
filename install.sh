@@ -55,7 +55,6 @@ link_dotfiles "fastfetch" ".config/fastfetch"
 ##############
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
-  link_dotfiles "hammerspoon" ".hammerspoon"
   link_dotfiles "homebrew" "."
 
   if ! command -v brew >/dev/null 2>&1; then

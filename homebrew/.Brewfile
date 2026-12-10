@@ -1,6 +1,6 @@
 brew "neovim"
 brew "ripgrep"
+brew "jq"
 brew "starship"
 cask "font-caskaydia-cove-nerd-font"
-cask "hammerspoon"
 cask "kitty"
