@@ -1,5 +1,5 @@
 return {
-  "williamboman/mason-lspconfig.nvim",
+  "mason-org/mason-lspconfig.nvim",
   name = "mason-lspconfig",
   dependencies = {
     { "neovim/nvim-lspconfig", name = "nvim-lspconfig" },
@@ -20,7 +20,7 @@ return {
 
     mason_lspconfig.setup({
       ensure_installed = support.lspservers(),
-      automatic_installation = true,
+      automatic_enable = { exclude = { "rust_analyzer" } },
     })
   end,
 }

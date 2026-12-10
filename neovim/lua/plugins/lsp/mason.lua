@@ -1,7 +1,7 @@
 return {
-  "williamboman/mason.nvim",
+  "mason-org/mason.nvim",
   name = "mason",
-  tag = "v2.2.1",
+  version = "^2",
   event = { "BufReadPre", "BufNewFile" },
   opts = {
     ui = {
@@ -13,10 +13,17 @@ return {
     },
   },
   config = function(_, opts)
-    local success, mason = pcall(require, "mason")
-    if success then
+    local mason_success, mason = pcall(require, "mason")
+    local mason_registry_success, mason_registry = pcall(require, "mason-registry")
+
+    if mason_success then
       mason.setup(opts)
-      -- vim.call("MasonUpdate")
+    end
+
+    if mason_registry_success then
+      mason_registry.update(function()
+        mason_registry.refresh()
+      end)
     end
   end,
 }

@@ -1,5 +1,5 @@
 return {
   "akinsho/toggleterm.nvim",
-  command = "ToggleTerm",
+  cmd = "ToggleTerm",
   opts = {},
 }

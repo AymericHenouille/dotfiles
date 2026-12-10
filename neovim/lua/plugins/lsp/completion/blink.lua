@@ -1,13 +1,13 @@
 return {
   "saghen/blink.cmp",
-  version = "0.*",
-  build = "cargo build --release",
+  version = "1.*",
   dependencies = {
     "xzbdmw/colorful-menu.nvim",
     require("plugins.lsp.completion.luasnip"),
   },
   opts = {
     keymap = { preset = "default" },
+    snippets = { preset = "luasnip" },
     completion = {
       ghost_text = { enabled = false },
       list = {

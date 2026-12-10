@@ -5,10 +5,13 @@ return {
     "BufNewFile",
   },
   dependencies = {
-    "rshkarin/mason-nvim-lint",
-    opts = {
-      ensure_installed = { "eslint_d" },
-      automatic_installation = false,
+    {
+      "rshkarin/mason-nvim-lint",
+      dependencies = { "mason" },
+      opts = {
+        ensure_installed = { "eslint_d" },
+        automatic_installation = false,
+      },
     },
   },
   config = function()
@@ -22,7 +25,7 @@ return {
     }
     local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })
     vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
-      pattern = { "*.js", "*.ts" },
+      pattern = { "*.js", "*.ts", "*.jsx", "*.tsx" },
       group = lint_augroup,
       callback = function()
         nvim_lint.try_lint()

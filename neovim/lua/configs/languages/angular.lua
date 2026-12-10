@@ -30,7 +30,7 @@ end
 
 ---@type LanguageConfig
 return {
-  treesitters = { "angular", "htmlangular" },
+  treesitters = { "angular" },
   lspservers = { "angularls", "emmet_ls" },
   handlers = {
     ["angularls"] = function(opts)

@@ -1,6 +1,7 @@
 brew "neovim"
 brew "ripgrep"
 brew "jq"
+brew "wget"
 brew "starship"
 cask "font-caskaydia-cove-nerd-font"
 cask "kitty"
