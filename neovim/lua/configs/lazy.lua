@@ -1,5 +1,7 @@
+local M = {}
+
 ---Install and update lazy on your system.
-local function install_lazy()
+M.install_lazy = function()
   local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
   if not (vim.uv or vim.loop).fs_stat(lazypath) then
     local lazyrepo = "https://github.com/folke/lazy.nvim.git"
@@ -18,20 +20,20 @@ local function install_lazy()
 end
 
 ---Setup lazy
-local function setup_lazy()
-  require("lazy").setup({
-    spec = {
-      { import = "plugins" },
-    },
-    install = { colorscheme = { "habamax" } },
-    checker = { enabled = true },
-    ui = {
-      border = "single",
-    },
-  })
+M.setup_lazy = function()
+  local success, lazy = pcall(require, "lazy")
+  if success then
+    lazy.setup({
+      spec = {
+        { import = "plugins" },
+      },
+      install = { colorscheme = { "habamax" } },
+      checker = { enabled = true },
+      ui = {
+        border = "single",
+      },
+    })
+  end
 end
 
-return {
-  install_lazy = install_lazy,
-  setup_lazy = setup_lazy,
-}
+return M
